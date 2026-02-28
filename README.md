@@ -1,6 +1,7 @@
 # LIDAR_LD19_python_data_reader
 
-This code can use Lidar's LD19 provided by LDROBOT from Python. and It displays the acquired point cloud in real time in matplotlib.
+This code can use Lidar's LD19 provided by LDROBOT from Python. and It displays the acquired point cloud in real time in matplotlib. This report was forked from:
+https://github.com/halac123b/Visualize-data-from-Lidar-LD19_Matplotlib-Python
 
 # How to use
 
@@ -8,6 +9,10 @@ This code can use Lidar's LD19 provided by LDROBOT from Python. and It displays 
 2. Run `pip install -r requirements.txt` in venv environment.
 3. Run `python main.py`.
 4. Press the E key to exit.
+
+With Python 3.12.3 on Ubuntu, you may have to remove versions from requirements.txt for matplotlib and numpy and pip uninstall six followed by pip install six.
+
+# This version will write scan data to LD19out.txt which grows in size very quickly. Be sure to comment this out before it's used on the rover!
 
 # About LD19
 

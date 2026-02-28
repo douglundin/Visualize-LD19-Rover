@@ -20,8 +20,9 @@ com_port = "/dev/ttyUSB0"
 
 # Create an event for pyplot
   # 'key_press_event': event nhấn 1 key
+  # 'key_press_event': event of pressing a key
   # 1 The function is triggered with the event
-  # Press E to exit
+  # Press e to exit
 plt.connect('key_press_event', lambda event: exit(1) if event.key == 'e' else None)
 
 # Create Serial connection
@@ -93,13 +94,14 @@ with open('LD19out.txt', 'w') as f:
 
 #                print (tmpString[0:-5])
 
-                # After reading a full Lidar data packet, size = 90, take the string and put it into the CalcLidarData() function.
+                # After reading a full Lidar data packet, size = 90, take the string and put it into the
+                # CalcLidarData() function.
                 lidarData = CalcLidarData(tmpString[0:-5])
                 # Get the value of angle and distance
                 angles.extend(lidarData.Angle_i)
                 distances.extend(lidarData.Distance_i)
-#                print("angles",angles,file=f)				# Doug
-#                print("distances",distances,file=f)			# Doug
+                print("angles",angles,file=f)				# Doug
+                print("distances",distances,file=f)			# Doug
 
                 tmpString = ""
                 loopFlag = False
@@ -111,4 +113,3 @@ with open('LD19out.txt', 'w') as f:
         i += 1
 
     ser.close()
-
